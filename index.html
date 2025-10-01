@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="icon" href="data:">
+<title>vr-moose</title></head><body>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://code4fukui.github.io/three.js/build/three.module.js",
+    "three/addons/": "https://code4fukui.github.io/three.js/examples/jsm/",
+    "three/nodes": "https://code4fukui.github.io/three.js/examples/jsm/nodes/Nodes.js"
+  }
+}
+</script>
+<main><h1>vr-moose</h1>
+DATA: <a href=https://sketchfab.com/3d-models/low-poly-moose-anim-test-5d274fcdbf2d4e59b6bdc5b9afa66839>CCBY Low Poly: Moose - Anim Test - Download Free 3D model by Ulrik Langvandsbråten (@best3deu) [5d274fc]</a><br>
+<a href=https://github.com/code4fukui/vr-moose/>src on GitHub</a><br>
+</main>
+<style>
+main {
+  position: fixed;
+  top: 2em;
+  left: 2em;
+  background-color: rgba(0, 0, 0, .3);
+  padding: 1em;
+  color: white;
+}
+a {
+  color: white !important;
+}
+</style>
+
+<script type="module">
+import { THREE, scene, camera, renderer, ambientLight, directionalLight } from "https://code4fukui.github.io/egxr.js/egxr.js";
+import { loadGLTF } from "https://code4fukui.github.io/vr-beetle/loadGLTF.js";
+import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
+import { PCControl } from "https://code4fukui.github.io/vr-beetle/PCControl.js";
+
+// control
+const pcctrl = new PCControl(camera, renderer.domElement);
+
+// light
+ambientLight.intensity = 2.0; // 環境光（全体を均一に明るくする）
+directionalLight.intensity = 7.0; // 平行光
+directionalLight.position.set(2, 10, 1); // 上から光
+
+// model
+const cloneAnimatedGLTF = (gltf, startAt = 0) => {
+  const model = gltf.scene;
+  const m = SkeletonUtils.clone(model);
+  m.mixer = new THREE.AnimationMixer(m);
+  gltf.animations.forEach(clip => m.mixer.clipAction(clip).startAt(startAt).play());
+  return m;
+};
+
+const models = [];
+
+const y = -1.6;
+
+const gltfKusa = await loadGLTF("low_poly_moose_-_anim_test.glb");
+const N_KUSA = 10;
+const w = 3;
+for (let i = 0; i < N_KUSA; i++) {
+  const m1 = cloneAnimatedGLTF(gltfKusa, Math.random() * 3);
+  const x = (Math.random() * 2 - 1) * w;
+  const z = (Math.random() * 2 - 1) * w;
+  const scale = .5;
+  m1.scale.set(scale, scale, scale);
+  m1.position.set(x, y, z);
+  const th = Math.random() * Math.PI * 2;
+  m1.rotation.set(0, th, 0);
+  models.push(m1);
+  scene.add(m1);
+}
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const delta = clock.getDelta();
+  models.forEach((m, idx) => m.mixer?.update(delta));
+  pcctrl.update(delta);
+	renderer.render(scene, camera);
+});
+</script>
+</body></html>
