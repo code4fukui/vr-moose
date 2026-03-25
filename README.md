@@ -1,24 +1,35 @@
 # vr-moose
-日本語のREADMEはこちらです: [README.ja.md](README.ja.md)
 
-A simple WebGL application that displays an animated 3D moose model.
+A Web/Code project by [Code for FUKUI](https://github.com/code4fukui).
 
-## Demo
-You can view the demo at https://code4fukui.github.io/vr-moose/
+**Live demo**: https://code4fukui.github.io/vr-moose/
 
 ## Features
-- Displays a 3D moose model with animation
-- Uses the Three.js library for WebGL rendering
-- Supports mouse/keyboard control for camera navigation
 
-## Requirements
-This project requires a modern web browser that supports WebGL.
+- 3d visualization
 
-## Usage
-To run the application, simply open the `index.html` file in a web browser.
+## Technology Stack
 
-## Data
-The 3D moose model is licensed under CC BY and was downloaded from Sketchfab.
+**Browser modules (ES imports):**
+
+- [`egxr.js`](https://code4fukui.github.io/egxr.js/egxr.js)
+- [`loadGLTF.js`](https://code4fukui.github.io/vr-beetle/loadGLTF.js)
+- [`PCControl.js`](https://code4fukui.github.io/vr-beetle/PCControl.js)
+
+
+## Installation & Setup
+
+No build step required. Clone the repository and open `index.html` in a browser,
+or visit the live demo at https://code4fukui.github.io/vr-moose/
+
+## Data Sources
+
+- DATA: CCBY Low Poly: Moose - Anim Test - Download Free 3D model by Ulrik Langvandsbråten (@best3deu) [5d274fc]
+
+## Contributing
+
+Contributions are welcome. Please open an issue or pull request on GitHub.
 
 ## License
-This project is licensed under the [MIT License](LICENSE).
+
+MIT License. See [LICENSE](./LICENSE) for details.
